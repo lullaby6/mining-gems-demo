@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Mining Gems</title>
+<link rel="icon" href="icon.png">
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #ddd; font: 16px/1.5 system-ui, sans-serif; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+#cover { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: #000; text-align: center; }
+#cover[hidden] { display: none; }
+#cover img { width: 96px; height: 96px; image-rendering: pixelated; }
+#bar { width: min(320px, 70vw); height: 6px; background: #333; }
+#fill { width: 0; height: 100%; background: #ddd; }
+#say { max-width: 80vw; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+#say:empty { display: none; }
+#again { font: inherit; padding: 8px 24px; color: #000; background: #ddd; border: 0; cursor: pointer; }
+#bar[hidden], #again[hidden] { display: none; }
+#turn { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 0 10vw; background: #000; text-align: center; font-size: 20px; }
+@media (pointer: coarse) and (orientation: portrait) { #turn.landscape { display: flex; } }
+@media (pointer: coarse) and (orientation: landscape) { #turn.portrait { display: flex; } }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="cover">
+<img src="icon.png" alt="">
+<div id="bar"><div id="fill"></div></div>
+<p id="say"></p>
+<button id="again" hidden></button>
+</div>
+<div id="turn"></div>
+<script>const GAME = {"debug":false,"id":"MiningGems.Game","orientation":"landscape","size":19787232,"stamp":"1798528643"};</script>
+<script src="files.js"></script>
+<script src="wasm_exec.js"></script>
+<script src="start.js"></script>
+</body>
+</html>
